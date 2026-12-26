@@ -26,11 +26,81 @@ From the [CEF Wiki](https://en.wikipedia.org/wiki/Chromium_Embedded_Framework) p
 
 An essential site to visit when developing a CEF based application is the [CEF forum](http://magpcss.org/ceforum/) started and run by (I believe) the original CEF author Marshall Greenblatt who is very generous with his time and expertise.
 
-## Which platforms are supported?
 
-* Windows 32/64 bit (primary development platform)
-* macOS 64 bit (works, is supported but needs a little work - any macOS devs out there want to help?)
-* Linux 64 bit (not available yet but hopefully one day - any Linux devs want to help?)
+## Platform support
+
+| Platform       | Status                                                      |
+| -------------- | ----------------------------------------------------------- |
+| Linux x86-64   | Supported and tested                                        |
+| Windows x86-64 | Under development and testing                               |
+| macOS          | Not currently supported by the Holoneon build configuration |
+
+## Holoneon fork
+
+This fork of Dullahan is maintained for the Holoneon virtual world viewer, with an emphasis on security, privacy, open media standards and independent dependency management.
+
+### Chromium Embedded Framework (CEF)
+
+The Holoneon build uses standard upstream CEF binary distributions rather than Linden Lab's customized Chromium builds.
+
+- Dullahan 1.50.0
+- CEF 152.0.6
+- Chromium 152.0.7977.83
+- Automated downloads and checksum verification
+- No Chromium source compilation required
+
+Optional proprietary codecs such as H.264 and AAC are not enabled in the standard CEF distribution. We prioritize open media standards including AV1, VP9, WebM and Opus.
+
+### Linux browser security
+
+Browser renderer sandboxing is enabled using unprivileged Linux namespaces and Seccomp-BPF system-call filtering.
+
+- No elevated privileges required.
+- No setuid-root sandbox helper required.
+- No silent fallback to unsandboxed rendering when sandboxing is unavailable.
+- Requires a Linux environment that permits unprivileged user namespaces.
+
+Sandbox status can be inspected using `chrome://sandbox`.
+
+optionally use Yama on Linux if build into your kernel (check)
+
+```bash
+grep CONFIG_SECURITY_YAMA /boot/config-$(uname -r)
+```
+
+CONFIG_SECURITY_YAMA=y means it's in your kernel
+
+then set sysctl variable
+
+kernel.yama.ptrace_scope = 1
+
+(or higher, as desired - however you may experience problems with some software)
+
+### Building
+
+A configured Autobuild development environment is required.
+
+The build script automatically downloads, verifies and extracts the pinned upstream CEF distribution.
+
+```bash
+autobuild build -A 64 --all
+autobuild package -A 64 --results-file result.txt
+```
+
+Downloaded CEF archives are cached in the `downloads/` directory. Build artifacts are placed in `stage/`.
+
+### Binary packages
+
+Prebuilt Autobuild packages are available from the [Holoneon Dullahan releases](https://github.com/holoneon/dullahan/releases) page.
+
+### Upstream projects
+
+- [Dullahan](https://github.com/secondlife/dullahan)
+- [Chromium Embedded Framework](https://github.com/chromiumembedded/cef)
+- [CEF Automated Builds](https://cef-builds.spotifycdn.com/index.html)
+
+This project retains Dullahan's original MPL 2.0 license and upstream copyright notices. CEF and its bundled components retain their respective licenses.[https://github.com/holoneon/dullahan/tree/holoneon-stock-cef](https://github.com/holoneon/dullahan/tree/holoneon-stock-cef)
+
 
 ## How do I build CEF?
 
