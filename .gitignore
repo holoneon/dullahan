@@ -3,6 +3,8 @@ build
 build64
 build_arm64
 stage
+/downloads/
+/result.txt
 *.tar.bz2
 .DS_Store
 *.orig

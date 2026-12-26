@@ -46,6 +46,11 @@ source "$(dirname "$AUTOBUILD_VARIABLES_FILE")/functions"
 
 build=${AUTOBUILD_BUILD_ID:=0}
 
+# Download and verify the standard upstream CEF distribution.
+bash "$top/tools/fetch-stock-cef.sh" \
+    "$AUTOBUILD_PLATFORM" \
+    "$cef_no_wrapper_dir"
+
 case "$AUTOBUILD_PLATFORM" in
     windows*)
         load_vsvars
@@ -114,7 +119,8 @@ case "$AUTOBUILD_PLATFORM" in
         cp -R "$cef_no_wrapper_dir/Resources/"* "$stage/resources/"
 
         # licenses
-        cp "$top/CEF_LICENSE.txt" "$stage/LICENSES"
+        cp "$cef_no_wrapper_dir/LICENSE.txt" \
+            "$stage/LICENSES/CEF_LICENSE.txt"
         cp "$top/LICENSE.txt" "$stage/LICENSES"
 
         # populate version_file (after CMake runs)
@@ -336,7 +342,8 @@ case "$AUTOBUILD_PLATFORM" in
 
         cp ${dullahan_source_dir}/dullahan.h ${stage}/include/cef/
         cp ${dullahan_source_dir}/dullahan_version.h ${stage}/include/cef/
-        cp "$top/CEF_LICENSE.txt" "$stage/LICENSES"
+        cp "$cef_no_wrapper_dir/LICENSE.txt" \
+            "$stage/LICENSES/CEF_LICENSE.txt"
         cp "$top/LICENSE.txt" "$stage/LICENSES"
     ;;
 esac

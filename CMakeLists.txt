@@ -130,13 +130,13 @@ elseif(IS_LINUX)
             CEF_LIBRARY_RELEASE
             NAMES libcef.so
             PATHS ${CEF_RELEASE_LIB_DIR}
-            PATH_SUFFIXES release
+            NO_DEFAULT_PATH
         )
         find_library(
             CEF_DLL_LIBRARY_RELEASE
             NAMES libcef_dll_wrapper.a
             PATHS ${CEF_WRAPPER_BUILD_DIR}/libcef_dll_wrapper/
-            PATH_SUFFIXES release
+            NO_DEFAULT_PATH
         )
         set(CEF_LIBRARY ${CEF_LIBRARY_RELEASE} )
         set(CEF_DLL_LIBRARY ${CEF_DLL_LIBRARY_RELEASE} )
