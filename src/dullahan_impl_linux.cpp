@@ -34,6 +34,10 @@ void dullahan_impl::platformAddCommandLines(CefRefPtr<CefCommandLine> command_li
     auto *pWaylandDisplay = getenv("WAYLAND_DISPAY");
     auto *pSDLVideoDriver = getenv( "SDL_VIDEODRIVER" );
 
+
+    // sandboxing
+    command_line->AppendSwitch("disable-setuid-sandbox");
+
     // XWayland disabled
     // pDisplay == nullptr;
     // pSessionType == "wayland"

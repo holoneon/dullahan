@@ -265,7 +265,7 @@ bool dullahan_impl::initCEF(dullahan::dullahan_settings& user_settings)
     // finally, tell CEF where to find the host process helper
     CefString(&settings.browser_subprocess_path) = host_process_path + "\\" + user_settings.host_process_filename;
 
-    settings.no_sandbox = true;
+    settings.no_sandbox = true; //Windows TODO
 #elif __APPLE__
     NSString* appBundlePath = [[NSBundle mainBundle] bundlePath];
     CefString(&settings.browser_subprocess_path) =
@@ -275,24 +275,13 @@ bool dullahan_impl::initCEF(dullahan::dullahan_settings& user_settings)
     CefString(&settings.framework_dir_path) =
     [[NSString stringWithFormat:
       @"%@/Contents/Frameworks/Chromium Embedded Framework.framework", appBundlePath] UTF8String];
-
-	settings.no_sandbox = true;
 #elif __linux__
-    CefString(&settings.browser_subprocess_path) = getExeCwd() + "/dullahan_host";
-    bool useSandbox = false;
-    std::string sandboxName = getExeCwd() + "/chrome-sandbox";
-    struct stat st;
+    CefString(&settings.browser_subprocess_path) =
+        getExeCwd() + "/dullahan_host";
 
-    if (!stat(sandboxName.c_str(), &st))
-    {
-        // Sandbox must be owned by root:root and has the suid bit set, otherwise cef won't use it.
-        if (st.st_uid == 0 && st.st_gid == 0 && (st.st_mode & S_ISUID) == S_ISUID)
-        {
-            useSandbox = true;
-        }
-    }
+    // Require Chromium namespace sandboxing.
+    settings.no_sandbox = false;
 
-    settings.no_sandbox = !useSandbox;
 #else
 #error "Unsupported Platform"
 #endif
